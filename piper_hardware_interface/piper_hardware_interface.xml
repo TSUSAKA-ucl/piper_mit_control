@@ -1,0 +1,9 @@
+<library path="piper_hardware_interface">
+  <class name="piper_hardware_interface/PiperMitSystem"
+         type="piper_hardware_interface::PiperMitSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      HardwareInterface bridging ros2_control to AgileX PiPER /control/move_mit topic.
+    </description>
+  </class>
+</library>

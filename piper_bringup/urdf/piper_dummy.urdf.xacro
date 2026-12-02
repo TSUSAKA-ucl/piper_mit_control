@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org" name="piper">
+
+  <link name="base_link"/>
+  <link name="link1"/>
+  <link name="link2"/>
+  <link name="link3"/>
+  <link name="link4"/>
+  <link name="link5"/>
+  <link name="link6"/>
+
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.618" upper="2.618" effort="10.0" velocity="3.0"/>
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="3.14159" effort="10.0" velocity="3.0"/>
+  </joint>
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.967" upper="0.0" effort="10.0" velocity="3.0"/>
+  </joint>
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.745" upper="1.745" effort="10.0" velocity="3.0"/>
+  </joint>
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.22" upper="1.22" effort="10.0" velocity="3.0"/>
+  </joint>
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.094" upper="2.094" effort="10.0" velocity="3.0"/>
+  </joint>
+
+  <ros2_control name="PiperMitSystem" type="system">
+    <hardware>
+      <plugin>piper_hardware_interface/PiperMitSystem</plugin>
+      <param name="cmd_topic">/control/move_mit</param>
+      <param name="state_topic">/joint_states</param>
+      <!-- 6軸分の一定ゲイン（カンマ区切り） -->
+      <param name="kp">10.0,10.0,10.0,10.0,10.0,10.0</param>
+      <param name="kd">0.8,0.8,0.8,0.8,0.8,0.8</param>
+      <param name="torque">0.0,0.0,0.0,0.0,0.0,0.0</param>
+    </hardware>
+
+    <xacro:macro name="mit_joint" params="name">
+      <joint name="${name}">
+        <command_interface name="position"/>
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </xacro:macro>
+
+    <xacro:mit_joint name="joint1"/>
+    <xacro:mit_joint name="joint2"/>
+    <xacro:mit_joint name="joint3"/>
+    <xacro:mit_joint name="joint4"/>
+    <xacro:mit_joint name="joint5"/>
+    <xacro:mit_joint name="joint6"/>
+  </ros2_control>
+
+</robot>
