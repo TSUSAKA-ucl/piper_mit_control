@@ -52,7 +52,7 @@
       <param name="cmd_topic">/control/move_mit</param>
       <param name="state_topic">/joint_states</param>
       <!-- 6軸分の一定ゲイン（カンマ区切り） -->
-      <param name="kp">10.0,10.0,10.0,10.0,10.0,10.0</param>
+      <param name="kp">10.0,10.0,10.0,5.0,5.0,5.0</param>
       <param name="kd">0.8,0.8,0.8,0.8,0.8,0.8</param>
       <param name="torque">0.0,0.0,0.0,0.0,0.0,0.0</param>
     </hardware>

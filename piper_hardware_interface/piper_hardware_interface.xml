@@ -7,3 +7,13 @@
     </description>
   </class>
 </library>
+
+<library path="piper_hardware_interface">
+  <class name="piper_hardware_interface/PiperFastSystem"
+         type="piper_hardware_interface::PiperFastSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      HardwareInterface bridging ros2_control to AgileX PiPER /control/move_js topic.
+    </description>
+  </class>
+</library>

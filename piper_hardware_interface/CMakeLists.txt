@@ -19,8 +19,15 @@ find_package(agx_arm_msgs REQUIRED)
 add_library(${PROJECT_NAME} SHARED
   src/piper_mit_system.cpp
 )
+add_library(piper_fast_interface SHARED
+  src/piper_fast_system.cpp
+)
 
 target_include_directories(${PROJECT_NAME} PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+target_include_directories(piper_fast_interface PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
@@ -32,11 +39,18 @@ ament_target_dependencies(${PROJECT_NAME}
   sensor_msgs
   agx_arm_msgs
 )
+ament_target_dependencies(piper_fast_interface
+  rclcpp
+  hardware_interface
+  pluginlib
+  sensor_msgs
+  agx_arm_msgs
+)
 
 pluginlib_export_plugin_description_file(hardware_interface piper_hardware_interface.xml)
 
 install(
-  TARGETS ${PROJECT_NAME}
+  TARGETS ${PROJECT_NAME} piper_fast_interface
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib

@@ -228,6 +228,7 @@ hardware_interface::return_type PiperMitSystem::write(
     msg.torque[i] = default_torque_[i];
   }
 
+  msg.header.stamp = node_->now();
   mit_cmd_pub_->publish(msg);
   return hardware_interface::return_type::OK;
 }
