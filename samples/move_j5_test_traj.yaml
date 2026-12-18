@@ -1,0 +1,168 @@
+trajectory:
+  joint_names:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+  points:
+    # 1. ウェイポイント1へ移動（0秒 -> 3秒）
+    - positions: [0.0, 0.9, -0.67, 0.0, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 3, nanosec: 0}
+
+    # 1. ウェイポイント1で停止（3秒 -> 5秒）
+    - positions: [0.0, 0.9, -0.67, 0.0, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 5, nanosec: 0}
+
+    # 2. ウェイポイント2へ移動（5秒 -> 8秒）
+    - positions: [0.0, 0.9, -0.67, 1.5, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 8, nanosec: 0}
+
+    # 2. ウェイポイント2で停止（8秒 -> 10秒）
+    - positions: [0.0, 0.9, -0.67, 1.5, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 10, nanosec: 0}
+
+    # 3. ウェイポイント3へ移動（10秒 -> 13秒）
+    - positions: [0.0, 0.9, -0.67, -1.5, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 13, nanosec: 0}
+
+    # 3. ウェイポイント3で停止（13秒 -> 15秒）
+    - positions: [0.0, 0.9, -0.67, -1.5, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 15, nanosec: 0}
+
+    # 4. ウェイポイント4へ移動（15秒 -> 18秒）
+    - positions: [0.0, 2.2, -1.77, 0.0, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 18, nanosec: 0}
+
+    # 4. ウェイポイント4で停止（18秒 -> 20秒）
+    - positions: [0.0, 2.2, -1.77, 0.0, 1.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 20, nanosec: 0}
+
+    # 5. ウェイポイント5へ移動（20秒 -> 23秒）
+    - positions: [0.0, 2.2, -1.77, 0.0, 0.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 23, nanosec: 0}
+
+    # 5. ウェイポイント5で停止（23秒 -> 25秒）
+    - positions: [0.0, 2.2, -1.77, 0.0, 0.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 25, nanosec: 0}
+
+    # 6. ウェイポイント6へ移動（25秒 -> 28秒）
+    - positions: [0.0, 2.2, -1.77, 0.0, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 28, nanosec: 0}
+
+    # 6. ウェイポイント6で停止（28秒 -> 30秒）
+    - positions: [0.0, 2.2, -1.77, 0.0, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 30, nanosec: 0}
+
+    # 7. ウェイポイント7へ移動（30秒 -> 33秒）
+    - positions: [0.0, 2.2, -1.77, 1.4, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 33, nanosec: 0}
+
+    # 7. ウェイポイント7で停止（33秒 -> 35秒）
+    - positions: [0.0, 2.2, -1.77, 1.4, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 35, nanosec: 0}
+
+    # 8. ウェイポイント8へ移動（35秒 -> 38秒）
+    - positions: [0.0, 2.2, -1.77, -1.4, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 38, nanosec: 0}
+
+    # 8. ウェイポイント8で停止（38秒 -> 40秒）
+    - positions: [0.0, 2.2, -1.77, -1.4, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 40, nanosec: 0}
+
+    # 9. ウェイポイント9へ移動（40秒 -> 43秒）
+    - positions: [0.0, 2.2, -0.67, -1.0, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 43, nanosec: 0}
+
+    # 9. ウェイポイント9で停止（43秒 -> 45秒）
+    - positions: [0.0, 2.2, -0.67, -1.0, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 45, nanosec: 0}
+
+    # 10. ウェイポイント10へ移動（45秒 -> 48秒）
+    - positions: [0.0, 0.3, -1.77, 1.4, 1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 48, nanosec: 0}
+
+    # 10. ウェイポイント10で停止（48秒 -> 50秒）
+    - positions: [0.0, 0.3, -1.77, 1.4, 1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 50, nanosec: 0}
+
+    # 11. ウェイポイント11へ移動（50秒 -> 53秒）
+    - positions: [0.0, 0.3, -1.77, -1.4, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 53, nanosec: 0}
+
+    # 11. ウェイポイント11で停止（53秒 -> 55秒）
+    - positions: [0.0, 0.3, -1.77, -1.4, -1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 55, nanosec: 0}
+
+    # 12. ウェイポイント12へ移動（55秒 -> 58秒）
+    - positions: [0.0, 0.3, -1.77, -1.4, 1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 58, nanosec: 0}
+
+    # 12. ウェイポイント12で停止（58秒 -> 60秒）
+    - positions: [0.0, 0.3, -1.77, -1.4, 1.1, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 60, nanosec: 0}
+
+    # 13. ウェイポイント13へ移動（60秒 -> 63秒）
+    - positions: [0.0, 0.3, -1.77, 0.0, 0.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 63, nanosec: 0}
+
+    # 13. ウェイポイント13で停止（63秒 -> 65秒）
+    - positions: [0.0, 0.3, -1.77, 0.0, 0.3, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 65, nanosec: 0}
+
+    # 14. ウェイポイント14へ移動（65秒 -> 68秒）
+    - positions: [0.0, 0.15, -0.1, 0.0, 0.0, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 68, nanosec: 0}
+
+    # 14. ウェイポイント14で停止（68秒 -> 70秒）
+    - positions: [0.0, 0.15, -0.1, 0.0, 0.0, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 70, nanosec: 0}
+
+    # 15. ウェイポイント15へ移動（70秒 -> 73秒）
+    - positions: [0.524, 0.15, -0.1, 0.0, 0.0, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 73, nanosec: 0}
+
+    # 15. ウェイポイント15で停止（73秒 -> 75秒）
+    - positions: [0.524, 0.15, -0.1, 0.0, 0.0, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 75, nanosec: 0}
+
+    # 16. ウェイポイント16へ移動（75秒 -> 78秒）
+    - positions: [0.0, 0.2, 0.15, -0.1, 0.0, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 78, nanosec: 0}
+
+    # 16. ウェイポイント16で停止（78秒 -> 80秒）
+    - positions: [0.0, 0.2, 0.15, -0.1, 0.0, 0.0]
+      velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      time_from_start: {sec: 80, nanosec: 0}
