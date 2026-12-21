@@ -13,12 +13,18 @@ find_package(ament_cmake REQUIRED)
 # find_package(control_msgs REQUIRED)
 # find_package(ros2_control REQUIRED)
 # find_package(agx_arm_msgs REQUIRED)
-# find_package(ament_cmake_python REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 
 install(
   DIRECTORY config launch urdf
+  samples
   DESTINATION share/${PROJECT_NAME}
 )
+
+ament_python_install_package(ros2_path_utils)
+install(PROGRAMS
+  scripts/send_goal_with_start_marker.py
+  DESTINATION lib/${PROJECT_NAME})
 
 # if(BUILD_TESTING)
 #   find_package(ament_lint_auto REQUIRED)

@@ -158,11 +158,11 @@ trajectory:
       time_from_start: {sec: 75, nanosec: 0}
 
     # 16. ウェイポイント16へ移動（75秒 -> 78秒）
-    - positions: [0.0, 0.2, 0.15, -0.1, 0.0, 0.0]
+    - positions: [0.0, 0.1, -0.1, -0.1, 0.0, 0.0]
       velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
       time_from_start: {sec: 78, nanosec: 0}
 
     # 16. ウェイポイント16で停止（78秒 -> 80秒）
-    - positions: [0.0, 0.2, 0.15, -0.1, 0.0, 0.0]
+    - positions: [0.0, 0.1, -0.1, -0.1, 0.0, 0.0]
       velocities: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
       time_from_start: {sec: 80, nanosec: 0}

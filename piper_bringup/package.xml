@@ -15,11 +15,15 @@
   <!-- <depend>control_msgs</depend> -->
   <!-- <depend>ros2_control</depend> -->
   <!-- <depend>agx_arm_msgs</depend> -->
-  <!-- <depend>ament_cmake_python</depend> -->
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>xacro</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
   <exec_depend>piper_hardware_interface</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>

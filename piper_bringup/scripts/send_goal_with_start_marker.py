@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
+import os
 import sys
 import yaml
 import rclpy
 from rclpy.node import Node
 from rclpy.action import ActionClient
+from rclpy.utilities import remove_ros_args
 from rosidl_runtime_py.set_message import set_message_fields
 from control_msgs.action import FollowJointTrajectory
 from std_msgs.msg import Header
+from ros2_path_utils import detect_package_name, resolve_file_path
 
 
 class TrajectorySenderWithMarker(Node):
     def __init__(self, yaml_path: str):
         super().__init__('trajectory_sender_with_marker')
         self.yaml_path = yaml_path
-        
+
         # 目印用トピックのPublisher
         self.marker_pub = self.create_publisher(Header, '/trajectory_start_marker', 10)
-        
+
         # Action Client
         self.action_client = ActionClient(
             self,
@@ -35,7 +38,7 @@ class TrajectorySenderWithMarker(Node):
         goal_msg = FollowJointTrajectory.Goal()
         set_message_fields(goal_msg, yaml_data)
 
-        self.get_logger().info('Goalを送信します...')
+        self.get_logger().info(f'Goalを送信します... ({self.yaml_path})')
         self.send_goal_future = self.action_client.send_goal_async(goal_msg)
         self.send_goal_future.add_done_callback(self.goal_response_callback)
 
@@ -49,10 +52,12 @@ class TrajectorySenderWithMarker(Node):
         # ゴールが受理された（＝補間・動作開始の基準）瞬間に目印をPublish
         marker = Header()
         marker.stamp = self.get_clock().now().to_msg()
-        marker.frame_id = self.yaml_path  # どのYAMLを実行したかメモを残せる
+        marker.frame_id = self.yaml_path
         self.marker_pub.publish(marker)
 
-        self.get_logger().info(f'Goal受理 & 目印Publish完了 (stamp: {marker.stamp.sec}.{marker.stamp.nanosec:09d})')
+        self.get_logger().info(
+            f'Goal受理 & 目印Publish完了 (stamp: {marker.stamp.sec}.{marker.stamp.nanosec:09d})'
+        )
 
         # 完了まで待機
         self.result_future = goal_handle.get_result_async()
@@ -65,12 +70,24 @@ class TrajectorySenderWithMarker(Node):
 
 
 def main():
-    if len(sys.argv) < 2:
-        print('使い方: python3 send_traj_with_marker.py test_traj.yaml')
+    package_name = detect_package_name(__file__)
+    args = remove_ros_args(sys.argv)
+
+    if len(args) < 2:
+        print(f'使い方: ros2 run {package_name} {os.path.basename(__file__)} <YAMLパス>')
+        print('  例1 (share基準): data/test_traj.yaml')
+        print('  例2 (相対パス) : ./test_traj.yaml')
+        print('  例3 (フルパス) : /home/user/test_traj.yaml')
+        sys.exit(1)
+
+    try:
+        resolved_path = resolve_file_path(args[1], package_name=package_name)
+    except FileNotFoundError as e:
+        print(f'エラー: {e}', file=sys.stderr)
         sys.exit(1)
 
     rclpy.init()
-    node = TrajectorySenderWithMarker(sys.argv[1])
+    node = TrajectorySenderWithMarker(resolved_path)
     node.send_goal()
     rclpy.spin(node)
 
