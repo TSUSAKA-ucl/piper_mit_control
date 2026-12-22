@@ -26,9 +26,22 @@ joint_trajectory_controller:
     state_publish_rate: 40.0       # 監視用トピック (25ms周期)
     action_monitor_rate: 20.0
     allow_partial_joints_goal: false
-    open_loop_control: false       # HardwareInterfaceからのフィードバックを使用
     allow_nonzero_velocity_at_trajectory_end: false
 
+    # --- 偏差によるスタート時の落下防止設定 ---
+    # ROS 2 Jazzy 以降の場合（推奨）：前回の目標指令値を始点にして補間する
+    open_loop_control: false
+    # interpolate_from_desired_state: true
+    # ※もし ROS 2 Humble をご使用の場合は、上の2行を以下に書き換えてください
+    open_loop_control: true
+
     constraints:
-      stopped_velocity_tolerance: 0.02
+      stopped_velocity_tolerance: 0.05
       goal_time: 0.0
+      # 低ゲインMITの重力たわみ（定常偏差）でゴール失敗しないよう許容誤差を無効化(0.0)
+      joint1: { trajectory: 0.0, goal: 0.0 }
+      joint2: { trajectory: 0.0, goal: 0.0 }
+      joint3: { trajectory: 0.0, goal: 0.0 }
+      joint4: { trajectory: 0.0, goal: 0.0 }
+      joint5: { trajectory: 0.0, goal: 0.0 }
+      joint6: { trajectory: 0.0, goal: 0.0 }
