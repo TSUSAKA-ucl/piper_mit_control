@@ -17,9 +17,17 @@ class TrajectorySenderWithMarker(Node):
         super().__init__('trajectory_sender_with_marker')
         self.yaml_path = yaml_path
 
+        # 単発のトピックをbag recordが取り落とさないように
+        # Transient Local, Reliableにする
+        qos_profile = rclpy.qos.QoSProfile(
+            depth=10,
+            durability=rclpy.qos.DurabilityPolicy.TRANSIENT_LOCAL,
+            reliability=rclpy.qos.ReliabilityPolicy.RELIABLE
+            )
         # 目印用トピックのPublisher
-        self.marker_pub = self.create_publisher(Header, '/trajectory_start_marker', 10)
-
+        self.marker_pub = self.create_publisher(Header,
+                                                '/trajectory_start_marker',
+                                                qos_profile)
         # Action Client
         self.action_client = ActionClient(
             self,
